@@ -54,3 +54,20 @@ def chat(unsafe: bool = typer.Option(False, help="Allow unsafe shell commands"))
             console.print(Panel(answer, title="JARVIS"))
     except KeyboardInterrupt:
         pass
+
+
+@app.command()
+def scaffold(
+    name: str = typer.Argument(..., help="Project name"),
+    kind: str = typer.Option("python", help="Project kind: python or node"),
+    path: str = typer.Option(".", help="Destination directory"),
+    description: str = typer.Option("", help="Project description"),
+    license_name: str = typer.Option("MIT", help="License name"),
+    init_git: bool = typer.Option(True, help="Initialize git repo"),
+):
+    cfg = JarvisConfig.from_env()
+    agent = create_jarvis(cfg)
+    r = agent.tools.scaffold_project(
+        name=name, kind=kind, path=path, description=description, license_name=license_name, init_git=init_git
+    )
+    console.print(Panel(f"{r.output}", title="scaffold_project", subtitle="ok" if r.ok else "error"))

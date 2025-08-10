@@ -94,6 +94,15 @@ class JarvisAgent:
                 r = t.list_dir(str(args.get("path", ".")))
             elif name == "system_info":
                 r = t.system_info()
+            elif name == "scaffold_project":
+                r = t.scaffold_project(
+                    name=str(args.get("name", "proj")),
+                    kind=str(args.get("kind", "python")),
+                    path=str(args.get("path", ".")),
+                    description=str(args.get("description", "")),
+                    license_name=str(args.get("license_name", "MIT")),
+                    init_git=bool(args.get("init_git", True)),
+                )
             else:
                 return f"error: unknown tool {name}"
             status = "ok" if r.ok else "error"
